@@ -32,7 +32,7 @@ src/
 │                    # feature-spotlight, mobile-app, security, pricing, testimonials,
 │                    # faq, final-cta, footer
 ├── layouts/         # Page layout wrapper
-├── components/      # Shared reusable visual components
+├── shared/          # Cross-section reusable ui/ (Atomic Design: atoms, molecules, organisms)
 ├── hooks/           # Custom hooks
 ├── context/         # React contexts (e.g., theme/mode)
 ├── locales/         # i18n translations (pt, en, es)
@@ -46,4 +46,5 @@ src/
 - **Imports:** Always use the `src/` path alias and respect `eslint-plugin-perfectionist` import sorting.
 - **Styling:** Use MUI `sx` prop and theme tokens; keep sections responsive across mobile, tablet, and desktop.
 - **Translations:** Keep all marketing copy in `src/locales/` (`pt`, `en`, `es`) using `useTranslation()`.
+- **Atomic Design:** Place shared UI primitives in `src/shared/ui/` organized into `atoms/`, `molecules/`, and `organisms/`, exported via barrel `index.ts` files.
 - **Verification:** Run `npm run build`, `npm run lint`, and `npm run fm:check` after changes.

@@ -10,6 +10,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
+import { SectionHeader } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -38,12 +39,7 @@ export function TestimonialsSection() {
     >
       <Container maxWidth="lg">
         {/* Header */}
-        <Stack spacing={1.5} alignItems="center" sx={{ mb: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          <Typography variant="overline" color="primary.main">
-            {t('testimonials.title')}
-          </Typography>
-          <Typography variant="h2">{t('testimonials.subtitle')}</Typography>
-        </Stack>
+        <SectionHeader overline={t('testimonials.title')} title={t('testimonials.subtitle')} />
 
         {/* Testimonial cards */}
         <Grid2 container spacing={3}>
@@ -70,7 +66,7 @@ export function TestimonialsSection() {
                   color="text.secondary"
                   sx={{ lineHeight: 1.7, flexGrow: 1, mb: 3, fontStyle: 'italic' }}
                 >
-                  "{item.text}"
+                  &ldquo;{item.text}&rdquo;
                 </Typography>
 
                 <Stack direction="row" spacing={1.5} alignItems="center">

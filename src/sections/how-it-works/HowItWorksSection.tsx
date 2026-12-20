@@ -8,7 +8,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { IconBadge, SectionHeader } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -33,12 +33,7 @@ export function HowItWorksSection({ id }: Props) {
     <Box component="section" id={id} sx={{ py: { xs: 8, md: 12 } }}>
       <Container maxWidth="lg">
         {/* Header */}
-        <Stack spacing={1.5} alignItems="center" sx={{ mb: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          <Typography variant="overline" color="primary.main">
-            {t('howItWorks.title')}
-          </Typography>
-          <Typography variant="h2">{t('howItWorks.subtitle')}</Typography>
-        </Stack>
+        <SectionHeader overline={t('howItWorks.title')} title={t('howItWorks.subtitle')} />
 
         {/* Steps */}
         <Grid2 container spacing={4}>
@@ -76,19 +71,7 @@ export function HowItWorksSection({ id }: Props) {
                     </Typography>
 
                     {/* Icon */}
-                    <Box
-                      sx={{
-                        width: 56,
-                        height: 56,
-                        borderRadius: 2,
-                        bgcolor: varAlpha(palette.mainChannel, 0.12),
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Iconify icon={step.icon} width={28} sx={{ color: palette.main }} />
-                    </Box>
+                    <IconBadge icon={step.icon} color={step.color} size={56} iconSize={28} />
 
                     <Box>
                       <Typography variant="h6" sx={{ mb: 1 }}>

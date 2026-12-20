@@ -10,7 +10,7 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { BrandLogo, Iconify } from 'src/shared/ui';
 
 // ----------------------------------------------------------------------
 
@@ -69,12 +69,7 @@ export function Footer() {
         <Grid2 container spacing={4}>
           {/* Brand column */}
           <Grid2 size={{ xs: 12, md: 4 }}>
-            <Typography
-              variant="h6"
-              sx={{ fontFamily: theme.typography.fontSecondaryFamily, fontWeight: 800, mb: 1 }}
-            >
-              ProjectEVE
-            </Typography>
+            <BrandLogo sx={{ mb: 1 }} />
             <Typography variant="body2" color="text.secondary" sx={{ mb: 2, maxWidth: 280 }}>
               {t('footer.tagline')}
             </Typography>

@@ -1,16 +1,16 @@
+import { useTranslation } from 'react-i18next';
+
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
-import Card from '@mui/material/Card';
 import Stack from '@mui/material/Stack';
 import Grid2 from '@mui/material/Grid2';
 import Button from '@mui/material/Button';
-import { varAlpha } from 'src/theme/styles';
-import Iconify from 'src/components/iconify';
-import { useTranslation } from 'react-i18next';
 import Container from '@mui/material/Container';
 import { useTheme } from '@mui/material/styles';
 import Typography from '@mui/material/Typography';
-import LinearProgress from '@mui/material/LinearProgress';
+
+import { varAlpha } from 'src/theme/styles';
+import { Iconify, IconBadge, PhoneMockup } from 'src/shared/ui';
 
 // ----------------------------------------------------------------------
 
@@ -47,10 +47,24 @@ type Props = {
 export function MobileAppSection({ id }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
 
   const androidHref = ANDROID_APP_URL || `${APP_URL}/cadastro`;
   const iosHref = IOS_APP_URL || `${APP_URL}/cadastro`;
+
+  const mockupEnvelopes = MOCKUP_ENVELOPES.map((env) => ({
+    key: env.key,
+    name: t(`mobileApp.mockup.envelopes.${env.key}.name`),
+    amount: t(`mobileApp.mockup.envelopes.${env.key}.amount`),
+    progress: env.progress,
+    color: env.color,
+  }));
+
+  const mockupTabs = MOCKUP_TABS.map((tab) => ({
+    key: tab.key,
+    label: t(`mobileApp.mockup.tabs.${tab.key}`),
+    icon: tab.icon,
+    active: tab.active,
+  }));
 
   return (
     <Box
@@ -87,43 +101,21 @@ export function MobileAppSection({ id }: Props) {
 
               {/* Highlights */}
               <Grid2 container spacing={2.5} sx={{ pt: 0.5 }}>
-                {HIGHLIGHTS.map((item) => {
-                  const colorKey = item.color as keyof typeof theme.palette;
-                  const palette = theme.palette[colorKey] as { main: string; mainChannel: string };
-
-                  return (
-                    <Grid2 key={item.key} size={{ xs: 12, sm: 6 }}>
-                      <Stack direction="row" spacing={1.5} alignItems="flex-start">
-                        <Box
-                          sx={{
-                            width: 40,
-                            height: 40,
-                            borderRadius: 1.5,
-                            bgcolor: varAlpha(palette.mainChannel, 0.12),
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            flexShrink: 0,
-                          }}
-                        >
-                          <Iconify icon={item.icon} width={22} sx={{ color: palette.main }} />
-                        </Box>
-                        <Box>
-                          <Typography variant="subtitle2" sx={{ mb: 0.25 }}>
-                            {t(`mobileApp.highlights.${item.key}.title`)}
-                          </Typography>
-                          <Typography
-                            variant="body2"
-                            color="text.secondary"
-                            sx={{ lineHeight: 1.6 }}
-                          >
-                            {t(`mobileApp.highlights.${item.key}.description`)}
-                          </Typography>
-                        </Box>
-                      </Stack>
-                    </Grid2>
-                  );
-                })}
+                {HIGHLIGHTS.map((item) => (
+                  <Grid2 key={item.key} size={{ xs: 12, sm: 6 }}>
+                    <Stack direction="row" spacing={1.5} alignItems="flex-start">
+                      <IconBadge icon={item.icon} color={item.color} size={40} iconSize={22} />
+                      <Box>
+                        <Typography variant="subtitle2" sx={{ mb: 0.25 }}>
+                          {t(`mobileApp.highlights.${item.key}.title`)}
+                        </Typography>
+                        <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.6 }}>
+                          {t(`mobileApp.highlights.${item.key}.description`)}
+                        </Typography>
+                      </Box>
+                    </Stack>
+                  </Grid2>
+                ))}
               </Grid2>
 
               {/* Store buttons */}
@@ -175,167 +167,15 @@ export function MobileAppSection({ id }: Props) {
 
           {/* Right column: Smartphone preview mockup */}
           <Grid2 size={{ xs: 12, md: 6 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-              <Box
-                sx={{
-                  width: '100%',
-                  maxWidth: 330,
-                  borderRadius: 5,
-                  p: 1.5,
-                  bgcolor: isDark ? 'grey.900' : 'grey.800',
-                  boxShadow: theme.customShadows.z24,
-                  border: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.24)}`,
-                }}
-              >
-                {/* Phone screen */}
-                <Box
-                  sx={{
-                    borderRadius: 4,
-                    overflow: 'hidden',
-                    bgcolor: 'background.default',
-                    border: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.12)}`,
-                  }}
-                >
-                  {/* Top notch */}
-                  <Box sx={{ display: 'flex', justifyContent: 'center', pt: 1.25, pb: 0.75 }}>
-                    <Box
-                      sx={{
-                        width: 72,
-                        height: 6,
-                        borderRadius: 3,
-                        bgcolor: varAlpha(theme.palette.grey['500Channel'], 0.28),
-                      }}
-                    />
-                  </Box>
-
-                  {/* App header */}
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="space-between"
-                    sx={{ px: 2.5, py: 1 }}
-                  >
-                    <Typography
-                      variant="subtitle1"
-                      sx={{
-                        fontWeight: 800,
-                        fontFamily: theme.typography.fontSecondaryFamily,
-                      }}
-                    >
-                      ProjectEVE
-                    </Typography>
-                    <Chip
-                      size="small"
-                      icon={<Iconify icon="solar:refresh-bold" width={14} />}
-                      label={t('mobileApp.mockup.synced')}
-                      color="success"
-                      variant="outlined"
-                      sx={{ height: 24, '& .MuiChip-label': { px: 1, fontSize: 11 } }}
-                    />
-                  </Stack>
-
-                  {/* Balance summary card */}
-                  <Box sx={{ px: 2.5, pt: 1, pb: 2 }}>
-                    <Card
-                      sx={{
-                        p: 2,
-                        borderRadius: 2.5,
-                        background: `linear-gradient(135deg, ${theme.palette.primary.main}, ${theme.palette.primary.dark})`,
-                        color: 'primary.contrastText',
-                        boxShadow: theme.customShadows.primary,
-                      }}
-                    >
-                      <Typography variant="caption" sx={{ opacity: 0.85 }}>
-                        {t('mobileApp.mockup.availableBalance')}
-                      </Typography>
-                      <Typography variant="h4" sx={{ fontWeight: 800, mt: 0.25 }}>
-                        {t('mobileApp.mockup.balanceValue')}
-                      </Typography>
-                      <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 1 }}>
-                        <Iconify icon="solar:shield-check-bold" width={16} />
-                        <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                          {t('mobileApp.mockup.envelopesActive')}
-                        </Typography>
-                      </Stack>
-                    </Card>
-                  </Box>
-
-                  {/* Envelopes list */}
-                  <Stack spacing={1.5} sx={{ px: 2.5, pb: 2.5 }}>
-                    <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700 }}>
-                      {t('mobileApp.mockup.envelopesTitle')}
-                    </Typography>
-
-                    {MOCKUP_ENVELOPES.map((env) => (
-                      <Box
-                        key={env.key}
-                        sx={{
-                          p: 1.5,
-                          borderRadius: 2,
-                          bgcolor: 'background.paper',
-                          border: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.12)}`,
-                        }}
-                      >
-                        <Stack
-                          direction="row"
-                          justifyContent="space-between"
-                          alignItems="center"
-                          sx={{ mb: 0.75 }}
-                        >
-                          <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                            {t(`mobileApp.mockup.envelopes.${env.key}.name`)}
-                          </Typography>
-                          <Typography
-                            variant="caption"
-                            color="text.secondary"
-                            sx={{ fontWeight: 600 }}
-                          >
-                            {t(`mobileApp.mockup.envelopes.${env.key}.amount`)}
-                          </Typography>
-                        </Stack>
-                        <LinearProgress
-                          variant="determinate"
-                          value={env.progress}
-                          color={env.color}
-                          sx={{ height: 6, borderRadius: 3 }}
-                        />
-                      </Box>
-                    ))}
-                  </Stack>
-
-                  {/* Bottom tab navigation */}
-                  <Stack
-                    direction="row"
-                    justifyContent="space-around"
-                    sx={{
-                      py: 1.25,
-                      px: 1,
-                      bgcolor: 'background.paper',
-                      borderTop: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.12)}`,
-                    }}
-                  >
-                    {MOCKUP_TABS.map((tab) => (
-                      <Stack
-                        key={tab.key}
-                        alignItems="center"
-                        spacing={0.25}
-                        sx={{
-                          color: tab.active ? 'primary.main' : 'text.disabled',
-                        }}
-                      >
-                        <Iconify icon={tab.icon} width={18} />
-                        <Typography
-                          variant="caption"
-                          sx={{ fontSize: 10, fontWeight: tab.active ? 700 : 500 }}
-                        >
-                          {t(`mobileApp.mockup.tabs.${tab.key}`)}
-                        </Typography>
-                      </Stack>
-                    ))}
-                  </Stack>
-                </Box>
-              </Box>
-            </Box>
+            <PhoneMockup
+              syncedLabel={t('mobileApp.mockup.synced')}
+              availableBalanceLabel={t('mobileApp.mockup.availableBalance')}
+              balanceValue={t('mobileApp.mockup.balanceValue')}
+              envelopesActiveLabel={t('mobileApp.mockup.envelopesActive')}
+              envelopesTitle={t('mobileApp.mockup.envelopesTitle')}
+              envelopes={mockupEnvelopes}
+              tabs={mockupTabs}
+            />
           </Grid2>
         </Grid2>
       </Container>

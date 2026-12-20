@@ -1,14 +1,12 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-
 import Box from '@mui/material/Box';
 import Menu from '@mui/material/Menu';
+import { varAlpha } from 'src/theme/styles';
 import MenuItem from '@mui/material/MenuItem';
+import { useTranslation } from 'react-i18next';
+import { useTheme } from '@mui/material/styles';
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import { useTheme } from '@mui/material/styles';
-
-import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
 

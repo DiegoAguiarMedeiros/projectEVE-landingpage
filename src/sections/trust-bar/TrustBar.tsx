@@ -6,7 +6,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------

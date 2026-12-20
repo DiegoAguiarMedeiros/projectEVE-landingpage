@@ -1,9 +1,8 @@
 import type { BoxProps } from '@mui/material/Box';
 
 import { forwardRef } from 'react';
-import { Icon } from '@iconify/react';
-
 import Box from '@mui/material/Box';
+import { Icon } from '@iconify/react';
 
 // ----------------------------------------------------------------------
 
@@ -12,7 +11,7 @@ export type IconifyProps = BoxProps & {
   width?: number | string;
 };
 
-const Iconify = forwardRef<SVGElement, IconifyProps>(
+export const Iconify = forwardRef<SVGElement, IconifyProps>(
   ({ icon, width = 20, sx, ...other }, ref) => (
     <Box
       ref={ref}

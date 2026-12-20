@@ -9,7 +9,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { FeatureBullet } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -41,26 +41,7 @@ function SpotlightItem({ spotlightKey, screenshotSrc, screenshotAlt, reversed }:
       </Typography>
       <Stack spacing={1.5}>
         {bullets.map((bullet) => (
-          <Stack key={bullet} direction="row" spacing={1.5} alignItems="flex-start">
-            <Box
-              sx={{
-                mt: 0.25,
-                width: 20,
-                height: 20,
-                borderRadius: '50%',
-                bgcolor: varAlpha(theme.palette.primary.mainChannel, 0.12),
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <Iconify icon="solar:check-bold" width={12} sx={{ color: 'primary.main' }} />
-            </Box>
-            <Typography variant="body2" color="text.secondary">
-              {bullet}
-            </Typography>
-          </Stack>
+          <FeatureBullet key={bullet} text={bullet} />
         ))}
       </Stack>
       <Box>

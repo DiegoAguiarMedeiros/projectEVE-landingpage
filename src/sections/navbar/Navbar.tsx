@@ -16,9 +16,7 @@ import useScrollTrigger from '@mui/material/useScrollTrigger';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
-import { LanguageSelector } from 'src/components/language-selector';
-import { useThemeContext } from 'src/context/ThemeContext';
+import { BrandLogo, Iconify, LanguageSelector, ThemeToggleButton } from 'src/shared/ui';
 import { varAlpha, bgBlur } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -38,7 +36,6 @@ const NAV_LINKS = [
 export function Navbar() {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { mode, toggleTheme } = useThemeContext();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -69,22 +66,7 @@ export function Navbar() {
       <Container maxWidth="lg">
         <Toolbar sx={{ px: { xs: 0 }, minHeight: { xs: 64, md: 72 } }} disableGutters>
           {/* Logo */}
-          <Box
-            component="a"
-            href="/"
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 1,
-              textDecoration: 'none',
-              color: 'text.primary',
-              fontWeight: 800,
-              fontSize: 20,
-              fontFamily: theme.typography.fontSecondaryFamily,
-            }}
-          >
-            ProjectEVE
-          </Box>
+          <BrandLogo href="/" />
 
           <Box sx={{ flexGrow: 1 }} />
 
@@ -109,12 +91,7 @@ export function Navbar() {
           </Box>
 
           {/* Theme toggle */}
-          <IconButton onClick={toggleTheme} sx={{ mr: 1 }}>
-            <Iconify
-              icon={mode === 'light' ? 'solar:moon-bold' : 'solar:sun-bold'}
-              width={20}
-            />
-          </IconButton>
+          <ThemeToggleButton sx={{ mr: 1 }} />
 
           {/* Desktop CTAs */}
           {!isMobile && (
@@ -144,8 +121,8 @@ export function Navbar() {
         onClose={() => setDrawerOpen(false)}
         PaperProps={{ sx: { width: 280, pt: 2 } }}
       >
-        <Box sx={{ px: 2, pb: 2, fontWeight: 800, fontSize: 18, fontFamily: theme.typography.fontSecondaryFamily }}>
-          ProjectEVE
+        <Box sx={{ px: 2, pb: 2 }}>
+          <BrandLogo fontSize={18} />
         </Box>
         <Divider />
         <List>
@@ -161,12 +138,7 @@ export function Navbar() {
         <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
           <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
             <LanguageSelector />
-            <IconButton onClick={toggleTheme} size="small">
-              <Iconify
-                icon={mode === 'light' ? 'solar:moon-bold' : 'solar:sun-bold'}
-                width={20}
-              />
-            </IconButton>
+            <ThemeToggleButton size="small" />
           </Box>
           <Button variant="outlined" fullWidth href={`${APP_URL}/entrar`}>
             {t('navbar.signIn')}

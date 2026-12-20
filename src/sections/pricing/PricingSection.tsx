@@ -17,7 +17,7 @@ import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { Iconify, SectionHeader } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -53,12 +53,11 @@ export function PricingSection({ id }: Props) {
     <Box component="section" id={id} sx={{ py: { xs: 8, md: 12 } }}>
       <Container maxWidth="lg">
         {/* Header */}
-        <Stack spacing={1.5} alignItems="center" sx={{ mb: { xs: 5, md: 7 }, textAlign: 'center' }}>
-          <Typography variant="overline" color="primary.main">
-            {t('pricing.title')}
-          </Typography>
-          <Typography variant="h2">{t('pricing.subtitle')}</Typography>
-        </Stack>
+        <SectionHeader
+          overline={t('pricing.title')}
+          title={t('pricing.subtitle')}
+          sx={{ mb: { xs: 5, md: 7 } }}
+        />
 
         {/* Billing toggle */}
         <Stack alignItems="center" sx={{ mb: 6 }}>

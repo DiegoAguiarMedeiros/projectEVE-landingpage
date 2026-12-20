@@ -7,7 +7,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { IconBadge, SectionHeader } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -35,30 +35,19 @@ export function SecuritySection() {
       }}
     >
       <Container maxWidth="lg">
-        <Stack spacing={1.5} alignItems="center" sx={{ mb: { xs: 4, md: 6 }, textAlign: 'center' }}>
-          <Typography variant="overline" color="success.main">
-            {t('security.title')}
-          </Typography>
-          <Typography variant="h3">{t('security.subtitle')}</Typography>
-        </Stack>
+        <SectionHeader
+          overline={t('security.title')}
+          title={t('security.subtitle')}
+          overlineColor="success.main"
+          titleVariant="h3"
+          sx={{ mb: { xs: 4, md: 6 } }}
+        />
 
         <Grid2 container spacing={4} justifyContent="center">
           {ITEMS.map((item) => (
             <Grid2 key={item.key} size={{ xs: 12, sm: 4 }}>
               <Stack spacing={2} alignItems="center" textAlign="center">
-                <Box
-                  sx={{
-                    width: 64,
-                    height: 64,
-                    borderRadius: '50%',
-                    bgcolor: varAlpha(theme.palette.success.mainChannel, 0.12),
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }}
-                >
-                  <Iconify icon={item.icon} width={32} sx={{ color: 'success.main' }} />
-                </Box>
+                <IconBadge icon={item.icon} color="success" size={64} iconSize={32} rounded="circle" />
                 <Box>
                   <Typography variant="h6" sx={{ mb: 0.75 }}>
                     {t(`security.items.${item.key}.title`)}

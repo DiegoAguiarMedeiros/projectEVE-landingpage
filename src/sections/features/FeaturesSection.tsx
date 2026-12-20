@@ -8,7 +8,7 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTheme } from '@mui/material/styles';
 
-import Iconify from 'src/components/iconify';
+import { IconBadge, SectionHeader } from 'src/shared/ui';
 import { varAlpha } from 'src/theme/styles';
 
 // ----------------------------------------------------------------------
@@ -43,60 +43,38 @@ export function FeaturesSection({ id }: Props) {
     >
       <Container maxWidth="lg">
         {/* Header */}
-        <Stack spacing={1.5} alignItems="center" sx={{ mb: { xs: 6, md: 8 }, textAlign: 'center' }}>
-          <Typography variant="overline" color="primary.main">
-            {t('features.title')}
-          </Typography>
-          <Typography variant="h2">{t('features.subtitle')}</Typography>
-        </Stack>
+        <SectionHeader overline={t('features.title')} title={t('features.subtitle')} />
 
         {/* Feature cards */}
         <Grid2 container spacing={3}>
-          {FEATURES.map((feature) => {
-            const colorKey = feature.color as keyof typeof theme.palette;
-            const palette = theme.palette[colorKey] as { main: string; mainChannel: string };
-
-            return (
-              <Grid2 key={feature.key} size={{ xs: 12, sm: 6, md: 4 }}>
-                <Card
-                  sx={{
-                    p: 3,
-                    height: '100%',
-                    border: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.12)}`,
-                    transition: 'transform 0.2s, box-shadow 0.2s',
-                    '&:hover': {
-                      transform: 'translateY(-4px)',
-                      boxShadow: theme.customShadows.z12,
-                    },
-                  }}
-                >
-                  <Stack spacing={2}>
-                    <Box
-                      sx={{
-                        width: 48,
-                        height: 48,
-                        borderRadius: 1.5,
-                        bgcolor: varAlpha(palette.mainChannel, 0.12),
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <Iconify icon={feature.icon} width={24} sx={{ color: palette.main }} />
-                    </Box>
-                    <Box>
-                      <Typography variant="h6" sx={{ mb: 0.5 }}>
-                        {t(`features.items.${feature.key}.title`)}
-                      </Typography>
-                      <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
-                        {t(`features.items.${feature.key}.description`)}
-                      </Typography>
-                    </Box>
-                  </Stack>
-                </Card>
-              </Grid2>
-            );
-          })}
+          {FEATURES.map((feature) => (
+            <Grid2 key={feature.key} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Card
+                sx={{
+                  p: 3,
+                  height: '100%',
+                  border: `1px solid ${varAlpha(theme.palette.grey['500Channel'], 0.12)}`,
+                  transition: 'transform 0.2s, box-shadow 0.2s',
+                  '&:hover': {
+                    transform: 'translateY(-4px)',
+                    boxShadow: theme.customShadows.z12,
+                  },
+                }}
+              >
+                <Stack spacing={2}>
+                  <IconBadge icon={feature.icon} color={feature.color} size={48} iconSize={24} />
+                  <Box>
+                    <Typography variant="h6" sx={{ mb: 0.5 }}>
+                      {t(`features.items.${feature.key}.title`)}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.7 }}>
+                      {t(`features.items.${feature.key}.description`)}
+                    </Typography>
+                  </Box>
+                </Stack>
+              </Card>
+            </Grid2>
+          ))}
         </Grid2>
       </Container>
     </Box>
