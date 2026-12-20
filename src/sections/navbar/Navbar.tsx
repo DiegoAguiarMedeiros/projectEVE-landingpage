@@ -28,6 +28,7 @@ const APP_URL = import.meta.env.VITE_APP_URL ?? '#';
 const NAV_LINKS = [
   { labelKey: 'navbar.howItWorks', href: '#how-it-works' },
   { labelKey: 'navbar.features', href: '#features' },
+  { labelKey: 'navbar.mobileApp', href: '#mobile-app' },
   { labelKey: 'navbar.pricing', href: '#pricing' },
   { labelKey: 'navbar.faq', href: '#faq' },
 ];

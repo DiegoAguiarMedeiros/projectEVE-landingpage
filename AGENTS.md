@@ -29,7 +29,7 @@ src/
 ├── pages/           # Main entry page (landing.tsx)
 ├── sections/        # Landing page sections:
 │                    # navbar, hero, trust-bar, how-it-works, features,
-│                    # feature-spotlight, security, pricing, testimonials,
+│                    # feature-spotlight, mobile-app, security, pricing, testimonials,
 │                    # faq, final-cta, footer
 ├── layouts/         # Page layout wrapper
 ├── components/      # Shared reusable visual components

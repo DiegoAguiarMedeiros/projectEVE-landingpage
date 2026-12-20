@@ -2,6 +2,7 @@
   "navbar": {
     "howItWorks": "How it works",
     "features": "Features",
+    "mobileApp": "Mobile App",
     "pricing": "Pricing",
     "faq": "FAQ",
     "signIn": "Sign in",
@@ -91,6 +92,62 @@
         "Quick access to most-used actions"
       ],
       "cta": "See the dashboard"
+    }
+  },
+  "mobileApp": {
+    "overline": "Mobile app",
+    "platformsBadge": "Android & iOS",
+    "title": "Your finances in the palm of your hand",
+    "description": "With the ProjectEVE mobile app for Android and iOS, you can log expenses in seconds and track your envelopes, goals, income, and debts wherever you are — all synced in real time with the web app.",
+    "highlights": {
+      "realtime": {
+        "title": "Real-time sync",
+        "description": "Everything you update on your phone instantly appears on the web and vice versa."
+      },
+      "quickEntry": {
+        "title": "Quick entry",
+        "description": "Log expenses, income, and transfers between envelopes in just a few taps."
+      },
+      "complete": {
+        "title": "Complete experience",
+        "description": "Manage envelopes, budgets, goals, debts, and transactions right from your phone."
+      },
+      "experience": {
+        "title": "Built for everyday use",
+        "description": "Automatic light and dark themes, smooth UI, and support for Portuguese, English, and Spanish."
+      }
+    },
+    "stores": {
+      "androidLabel": "Available on Android",
+      "iosLabel": "Available on iOS"
+    },
+    "syncNote": "Sign in with the same ProjectEVE Web account to keep all your devices in sync.",
+    "mockup": {
+      "synced": "Synced",
+      "availableBalance": "Available balance",
+      "balanceValue": "$3,450.00",
+      "envelopesActive": "6 active envelopes this month",
+      "envelopesTitle": "YOUR ENVELOPES",
+      "envelopes": {
+        "food": {
+          "name": "Groceries",
+          "amount": "$816 / $1,200"
+        },
+        "transport": {
+          "name": "Transport",
+          "amount": "$210 / $500"
+        },
+        "leisure": {
+          "name": "Leisure",
+          "amount": "$340 / $400"
+        }
+      },
+      "tabs": {
+        "home": "Home",
+        "envelopes": "Envelopes",
+        "goals": "Goals",
+        "profile": "Profile"
+      }
     }
   },
   "testimonials": {
@@ -218,7 +275,7 @@
       },
       {
         "question": "Can I use it on multiple devices?",
-        "answer": "Yes! ProjectEVE is a web app that works on any device with a browser: computer, tablet, or phone."
+        "answer": "Yes! ProjectEVE works on the web and also includes a mobile app for Android and iOS, with real-time synchronization across all your devices."
       },
       {
         "question": "Can I cancel anytime?",
@@ -230,7 +287,7 @@
       },
       {
         "question": "Is there a mobile app?",
-        "answer": "For now, ProjectEVE is a responsive web app that works well on mobile. A native app is on our roadmap."
+        "answer": "Yes! ProjectEVE has a mobile app for Android and iOS so you can manage your envelopes, transactions, income, goals, and debts on the go with real-time sync."
       },
       {
         "question": "How do I migrate from another tool?",
@@ -251,6 +308,7 @@
         "title": "Product",
         "links": {
           "features": "Features",
+          "mobileApp": "Mobile App",
           "pricing": "Pricing",
           "changelog": "Changelog"
         }

@@ -2,6 +2,7 @@
   "navbar": {
     "howItWorks": "Cómo funciona",
     "features": "Funcionalidades",
+    "mobileApp": "App Móvil",
     "pricing": "Precios",
     "faq": "Preguntas frecuentes",
     "signIn": "Iniciar sesión",
@@ -91,6 +92,62 @@
         "Acceso rápido a las acciones más utilizadas"
       ],
       "cta": "Ver el panel"
+    }
+  },
+  "mobileApp": {
+    "overline": "Aplicación móvil",
+    "platformsBadge": "Android e iOS",
+    "title": "Tus finanzas en la palma de tu mano",
+    "description": "Con la aplicación móvil de ProjectEVE para Android e iOS, registra gastos en segundos y controla sobres, metas, ingresos y deudas estés donde estés, todo sincronizado en tiempo real con la versión web.",
+    "highlights": {
+      "realtime": {
+        "title": "Sincronización en tiempo real",
+        "description": "Todo lo que actualices en tu teléfono aparece al instante en la web y viceversa."
+      },
+      "quickEntry": {
+        "title": "Registro rápido",
+        "description": "Anota gastos, ingresos y transferencias entre sobres en pocos toques."
+      },
+      "complete": {
+        "title": "Experiencia completa",
+        "description": "Accede a sobres, presupuesto, metas, deudas y transacciones desde tu celular."
+      },
+      "experience": {
+        "title": "Pensada para tu día a día",
+        "description": "Tema claro y oscuro automático, interfaz fluida y soporte en portugués, inglés y español."
+      }
+    },
+    "stores": {
+      "androidLabel": "Disponible en Android",
+      "iosLabel": "Disponible en iOS"
+    },
+    "syncNote": "Usa la misma cuenta de ProjectEVE Web para mantener todos tus dispositivos sincronizados.",
+    "mockup": {
+      "synced": "Sincronizado",
+      "availableBalance": "Saldo disponible",
+      "balanceValue": "$3.450,00",
+      "envelopesActive": "6 sobres activos este mes",
+      "envelopesTitle": "TUS SOBRES",
+      "envelopes": {
+        "food": {
+          "name": "Alimentación",
+          "amount": "$816 / $1.200"
+        },
+        "transport": {
+          "name": "Transporte",
+          "amount": "$210 / $500"
+        },
+        "leisure": {
+          "name": "Ocio",
+          "amount": "$340 / $400"
+        }
+      },
+      "tabs": {
+        "home": "Inicio",
+        "envelopes": "Sobres",
+        "goals": "Metas",
+        "profile": "Perfil"
+      }
     }
   },
   "testimonials": {
@@ -218,7 +275,7 @@
       },
       {
         "question": "¿Puedo usarlo en varios dispositivos?",
-        "answer": "¡Sí! ProjectEVE es una aplicación web que funciona en cualquier dispositivo con navegador: computadora, tablet o teléfono."
+        "answer": "¡Sí! ProjectEVE funciona en la web y también cuenta con una aplicación móvil para Android e iOS, con sincronización en tiempo real entre todos tus dispositivos."
       },
       {
         "question": "¿Puedo cancelar en cualquier momento?",
@@ -230,7 +287,7 @@
       },
       {
         "question": "¿Hay aplicación móvil?",
-        "answer": "Por ahora ProjectEVE es una web app responsiva que funciona bien en móviles. Una app nativa está en nuestro roadmap."
+        "answer": "¡Sí! ProjectEVE cuenta con una aplicación móvil para Android e iOS que te permite gestionar tus sobres, transacciones, ingresos, metas y deudas desde tu celular con sincronización en tiempo real."
       },
       {
         "question": "¿Cómo migrar desde otra herramienta?",
@@ -251,6 +308,7 @@
         "title": "Producto",
         "links": {
           "features": "Funcionalidades",
+          "mobileApp": "App Móvil",
           "pricing": "Precios",
           "changelog": "Novedades"
         }

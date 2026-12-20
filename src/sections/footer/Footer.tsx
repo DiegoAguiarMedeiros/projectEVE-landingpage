@@ -32,6 +32,7 @@ export function Footer() {
       titleKey: 'footer.columns.product.title',
       links: [
         { labelKey: 'footer.columns.product.links.features', href: '#features' },
+        { labelKey: 'footer.columns.product.links.mobileApp', href: '#mobile-app' },
         { labelKey: 'footer.columns.product.links.pricing', href: '#pricing' },
         { labelKey: 'footer.columns.product.links.changelog', href: '#' },
       ],
